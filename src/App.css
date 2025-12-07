@@ -1,0 +1,147 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #020617;
+}
+
+.container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-content: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.timer {
+    width: 384px;
+    height: 528px;
+    padding: 64px;
+    background-color: #111827;
+    border-radius: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.timer-main-text {
+    color: #ffffff;
+    font-size: 36px;
+}
+
+.timer-progress-bar-no-fill {
+    position: relative;
+    width: 236px;
+    height: 236px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.timer-progress-bar {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background-color: #020617;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.timer-circle {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.timer-circle-bg {
+    fill: none;
+    stroke: rgba(148, 163, 184, 0.4);
+    stroke-width: 3px;
+}
+
+.timer-circle-progress {
+    fill: none;
+    stroke: #e5e7eb;
+    stroke-width: 3px;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.2s linear;
+}
+
+.timer-counter {
+    font-size: 48px;
+    font-weight: bold;
+    color: #bfdbfe;
+}
+
+
+.timer-buttons {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.stop,
+.start,
+.timer-reset {
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+
+    background-color: #60a5fa;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 55%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: transform 0.1s ease, box-shadow 0.1s ease, opacity 0.1s ease;
+}
+
+.stop:hover,
+.start:hover,
+.timer-reset:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 12px rgba(15, 23, 42, 0.6);
+}
+
+.stop:active,
+.start:active,
+.timer-reset:active {
+    transform: translateY(1px) scale(0.97);
+    box-shadow: none;
+    opacity: 0.9;
+}
+
+.stop {
+    background-image: url('/stop.svg');
+}
+
+.start {
+    background-image: url("/play.svg");
+}
+
+.timer-reset {
+    background-image: url("/reset.svg");
+}
